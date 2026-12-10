@@ -11,7 +11,7 @@ Content rules (never break):
 ## Steps
 1. Attach the repo `armend7/sacred-channel` with push access, clone it, `git checkout claude/pipeline`.
 2. `pip install --break-system-packages -q hijri-converter numpy opencv-python-headless pillow` (skip what is installed). `ffmpeg` must exist.
-3. `python3 run.py --slot <morning|night>` (about 15 minutes). Output: `out/<date>-<slot>/` with
+3. `python3 run.py --slot <morning|night>` (about 15 minutes). If it prints ALREADY POSTED, stop: that slot is done. Output: `out/<date>-<slot>/` with
    `long.mp4`, `short.mp4`, `thumb_long.jpg`, `thumb_short.jpg`, `post.json` (titles, descriptions, tags).
 4. Host the media on the `claude/media` branch, replacing the previous day's files so the repo stays small:
    ```

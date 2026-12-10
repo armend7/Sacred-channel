@@ -116,6 +116,8 @@ def main():
     tz = ZoneInfo("Europe/Belgrade")
     d = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(tz).date()
     slot = a.slot
+    if any(h.get("date") == str(d) and h.get("slot") == slot for h in history) and not a.out:
+        print(f"ALREADY POSTED {d} {slot} - nothing to do"); return
     out = a.out or os.path.join(ROOT, "out", f"{d}-{slot}")
     os.makedirs(out, exist_ok=True)
     plan = choose(d, slot, history)
