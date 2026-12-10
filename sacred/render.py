@@ -94,7 +94,7 @@ def over(fr, L, a):
 
 
 def render(out, audio, caps, duration, images, mood, vertical, intro_lines, outro_lines, brand="SACRED CHANNEL",
-           top_hook=None, intro_len=6.0, outro_len=7.0, crf=24, fps=24, maxrate="1400k"):
+           top_hook=None, intro_len=6.0, outro_len=7.0, crf=24, fps=24, maxrate="1400k", cap_pre=0.5, cap_post=0.6):
     W, H = (1080, 1920) if vertical else (1280, 720)
     imgs = [load_img(p, W, H, mood) for p in images]
     vig = vignette(W, H, 0.5 if vertical else 0.55)
@@ -151,8 +151,8 @@ def render(out, audio, caps, duration, images, mood, vertical, intro_lines, outr
         if t > duration - outro_len: fr = over(fr, outro, max(0, min(1, (t - (duration - outro_len + 0.5)) / 0.8)))
         if hook is not None and t >= intro_len - 0.3: fr = over(fr, hook, min(1, (t - intro_len + 0.3) / 0.5) * (1 if t < duration - outro_len else 0.0))
         for c, L in zip(caps, layers):
-            if c["a"] - 0.5 <= t <= c["e"] + 0.6:
-                fr = over(fr, L, max(0, min(1, (t - c["a"] + 0.5) / 0.7, (c["e"] + 0.6 - t) / 0.6)))
+            if c["a"] - cap_pre <= t <= c["e"] + cap_post:
+                fr = over(fr, L, max(0, min(1, (t - c["a"] + cap_pre) / (cap_pre + 0.2), (c["e"] + cap_post - t) / cap_post)))
         fr = over(fr, blay, 1.0)
         ff.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes())
     ff.stdin.close(); ff.wait()
