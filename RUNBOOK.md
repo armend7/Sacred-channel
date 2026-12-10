@@ -1,7 +1,7 @@
 # Sacred Channel — daily run (morning 07:00 / night 21:00, Europe/Belgrade)
 
 Each run makes **one ~10-minute Quran recitation video + one Short** and publishes both on YouTube
-(@sacredchannell) right away through Metricool (brand/blogId **8372071**, timezone Europe/Belgrade).
+(@sacredchannell) right away through Windsor.ai, with Metricool (blogId **8372071**, Europe/Belgrade) as the backup.
 
 Content rules (never break):
 - Real recitation only (Sheikh Abdul Basit, archive.org per-verse files). No AI recitation, no music.
