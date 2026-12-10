@@ -125,7 +125,10 @@ def main():
     print("theme:", th["id"], "hijri:", plan["hijri"], "notes:", plan["notes"])
     target = 120 if a.fast else 580
     # ---------- long ----------
-    items = audio.verses(th["passages"], "murattal", target, start=plan["kahf_start"])
+    # fallback passages keep every long video near 10 minutes if a theme's passages run short
+    extra = [] if th["id"] == "kahf" else ([(36, 1, 83)] if slot == "morning" else [(67, 1, 30), (55, 1, 78)])
+    extra = [x for x in extra if x not in th["passages"]]
+    items = audio.verses(th["passages"] + extra, "murattal", target, start=plan["kahf_start"])
     INTRO, GAP, OUTRO = 6.0, 1.2, 7.0
     caps, end = timeline(items, INTRO, GAP)
     total = end + OUTRO

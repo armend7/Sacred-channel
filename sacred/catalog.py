@@ -94,7 +94,7 @@ THEMES = [
          short=(18, 10, 10), hook="Friday Sunnah: read Surah Al-Kahf",
          title="Surah Al-Kahf for Jumu'ah{part} | Friday Quran Recitation | Light Between Two Fridays",
          angle="Whoever reads Surah Al-Kahf on Friday, a light will shine for him between the two Fridays (al-Hakim)."),
-    dict(id="sacred_month", slot="sacred", passages=[(9, 36, 36), (2, 183, 186), (97, 1, 5), (2, 255, 257)],
+    dict(id="sacred_month", slot="sacred", passages=[(9, 36, 36), (2, 183, 186), (97, 1, 5), (2, 255, 257), (2, 284, 286), (59, 18, 24), (39, 53, 61)],
          short=(2, 186, 186), hook="I am near — I answer the one who calls",
          title="{month}: A Sacred Month | Quran to Renew Your Heart | Calm Recitation",
          angle="{month} has begun — one of the four sacred months. Return to Allah; He is near."),

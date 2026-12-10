@@ -21,12 +21,20 @@ Content rules (never break):
    cp <out>/short.mp4 <date>-<slot>/ && git add -A && git commit -qm "<date> <slot> short" && git push origin media:claude/media
    ```
    URLs: `https://raw.githubusercontent.com/armend7/sacred-channel/claude/media/<date>-<slot>/<file>` — check each returns 200 (`curl -sI`).
-5. Publish now (Metricool `createScheduledPost`, date = now + 3 min for the long video, now + 5 min for the Short):
-   providers `[{"network":"youtube"}]`, `text` = description, `media` = [video URL], `videoThumbnailUrl` = thumb URL,
-   `youtubeData` = `{"title": <title>, "type": "video"|"short", "privacy": "public", "tags": <tags>, "category": "EDUCATION",
-   "madeForKids": false, "isAiGeneratedContent": false}`, `autoPublish` true, `draft` false,
-   `publicationDate` = `{"dateTime": ..., "timezone": "Europe/Belgrade"}`.
-   If the thumbnail is refused (VIDEO_THUMBNAIL_NOT_APPLICABLE), post again without `videoThumbnailUrl`.
-6. About 8 minutes later, `getScheduledPosts` for today: both posts should no longer be pending. Note any error.
+5. Publish now through **Windsor.ai** (primary). Use `execute_action` with connector `youtube`, account **179241**
+   (this is Sacred Channel, channel UCvW9FTOcGoHxjoS8IE5RIVA; account 172347 is Ekschange: never use it here).
+   - Long video: action `upload_video`, params `{"video_url": <long.mp4 URL>, "title": <title>, "description": <description>,
+     "tags": <tags>, "category_id": "27", "made_for_kids": false, "privacy_status": "public"}`.
+     Then action `update_video_thumbnail` with `{"video_id": <returned id>, "image_url": <thumb_long.jpg URL>}`.
+   - Short: the same `upload_video` with the Short's file, title (it already ends with #shorts), description and tags.
+     YouTube makes a vertical video under 3 minutes a Short on its own. Then `update_video_thumbnail` with thumb_short.jpg.
+   - A failed thumbnail is not a failed post: note it and continue.
+   **Backup — only if a Windsor upload fails twice:** publish that video through Metricool (`createScheduledPost`, blogId 8372071,
+   date = now + 3 min): providers `[{"network":"youtube"}]`, `text` = description, `media` = [video URL],
+   `videoThumbnailUrl` = thumb URL, `youtubeData` = `{"title": <title>, "type": "video"|"short", "privacy": "public",
+   "tags": <tags>, "category": "EDUCATION", "madeForKids": false, "isAiGeneratedContent": false}`, `autoPublish` true,
+   `draft` false, `publicationDate` = `{"dateTime": ..., "timezone": "Europe/Belgrade"}`.
+   Never upload the same video through both.
+6. Windsor returns the video id and link right away. If Metricool was used, check `getScheduledPosts` about 8 minutes later.
 7. `python3 run.py --record out/<date>-<slot>`, then commit `history.json` and push to `claude/pipeline`.
 8. Send the user one short message: what was posted (titles), and any problem (for example Metricool's monthly post limit).
