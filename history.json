@@ -3,6 +3,46 @@
   "date": "2026-12-10",
   "slot": "night",
   "theme": "sacred_month",
-  "note": "posted by hand after owner approval"
+  "ranges": [
+   [
+    9,
+    36,
+    36
+   ],
+   [
+    2,
+    183,
+    186
+   ],
+   [
+    97,
+    1,
+    5
+   ],
+   [
+    2,
+    255,
+    257
+   ],
+   [
+    2,
+    284,
+    286
+   ],
+   [
+    59,
+    18,
+    19
+   ]
+  ],
+  "short": [
+   [
+    2,
+    186,
+    186
+   ]
+  ],
+  "long_url": "https://www.youtube.com/watch?v=YDCviduMg-8",
+  "note": "long via Windsor, Short via Metricool"
  }
 ]
