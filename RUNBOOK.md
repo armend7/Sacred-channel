@@ -1,7 +1,7 @@
 # Sacred Channel — daily run (morning 07:00 / night 21:00, Europe/Belgrade)
 
 Each run makes **one ~10-minute Quran recitation video + one Short** and publishes both on YouTube
-(@sacredchannell) right away through Windsor.ai, with Metricool (blogId **8372071**, Europe/Belgrade) as the backup.
+(@sacredchannell) right away through Windsor.ai and Zapier (free plans), with Metricool (blogId **8372071**) as the backup.
 
 Content rules (never break):
 - Real recitation only (Sheikh Abdul Basit, archive.org per-verse files). No AI recitation, no music.
@@ -21,22 +21,24 @@ Content rules (never break):
    cp <out>/short.mp4 <date>-<slot>/ && git add -A && git commit -qm "<date> <slot> short" && git push origin media:claude/media
    ```
    URLs: `https://raw.githubusercontent.com/armend7/sacred-channel/claude/media/<date>-<slot>/<file>` — check each returns 200 (`curl -sI`).
-5. Publish now through **Windsor.ai** (primary). Windsor's free plan allows **1 YouTube upload a day** (resets at midnight Pacific):
-   the morning run uploads its long video through Windsor; everything else (both Shorts and the night long video), and any
-   Windsor refusal, goes through the Metricool backup below. Use `execute_action` with connector `youtube`, account **179241**
-   (this is Sacred Channel, channel UCvW9FTOcGoHxjoS8IE5RIVA; account 172347 is Ekschange: never use it here).
-   - Long video: action `upload_video`, params `{"video_url": <long.mp4 URL>, "title": <title>, "description": <description>,
-     "tags": <tags>, "category_id": "27", "made_for_kids": false, "privacy_status": "public"}`.
-     Then action `update_video_thumbnail` with `{"video_id": <returned id>, "image_url": <thumb_long.jpg URL>}`.
-   - Short: the same `upload_video` with the Short's file, title (it already ends with #shorts), description and tags.
-     YouTube makes a vertical video under 3 minutes a Short on its own. Then `update_video_thumbnail` with thumb_short.jpg.
-   - A failed thumbnail is not a failed post: note it and continue.
-   **Metricool (backup / when Windsor's daily upload is used):** publish that video through Metricool (`createScheduledPost`, blogId 8372071,
-   date = now + 3 min): providers `[{"network":"youtube"}]`, `text` = description, `media` = [video URL],
-   `videoThumbnailUrl` = thumb URL, `youtubeData` = `{"title": <title>, "type": "video"|"short", "privacy": "public",
-   "tags": <tags>, "category": "EDUCATION", "madeForKids": false, "isAiGeneratedContent": false}`, `autoPublish` true,
-   `draft` false, `publicationDate` = `{"dateTime": ..., "timezone": "Europe/Belgrade"}`.
-   Never upload the same video through both.
+5. Publish now. Each video goes through exactly ONE service (never upload the same video twice):
+   - **Morning long video → Windsor.ai** (free plan: 1 YouTube upload a day, resets at midnight Pacific).
+     `execute_action`, connector `youtube`, account **179241** (= Sacred Channel UCvW9FTOcGoHxjoS8IE5RIVA; account 172347 is
+     Ekschange: never use it), action `upload_video`, params `{"video_url": <URL>, "title": ..., "description": ..., "tags": [...],
+     "category_id": "27", "made_for_kids": false, "privacy_status": "public"}`; then `update_video_thumbnail`
+     `{"video_id": <id>, "image_url": <thumb URL>}`.
+   - **Both Shorts and the night long video → Zapier** (free plan: 100 tasks a month; one upload = one task, thumbnail included).
+     `execute_zapier_write_action`, selected_api `YouTubeV4CLIAPI`, action `upload_video` (tool_name `youtube_upload_video`),
+     params `{"title": ..., "description": ..., "video": <video URL>, "thumbnail": <thumb URL>, "privacy_status": "public",
+     "tags": [...], "category_id": "27", "made_for_kids": false, "default_language": "en", "default_audio_language": "ar"}`.
+     The default YouTube connection there is Sacred Channel; check with `find_channel` if in doubt.
+     If Windsor's daily upload is already used, the morning long video also goes through Zapier.
+   - **Backup — Metricool**, only when Zapier or Windsor refuses (limit reached or error twice): `createScheduledPost`, blogId 8372071,
+     date = now + 3 min: providers `[{"network":"youtube"}]`, `text` = description, `media` = [video URL], `videoThumbnailUrl` =
+     thumb URL, `youtubeData` = `{"title": ..., "type": "video"|"short", "privacy": "public", "tags": [...], "category": "EDUCATION",
+     "madeForKids": false, "isAiGeneratedContent": false}`, `autoPublish` true, `draft` false,
+     `publicationDate` = `{"dateTime": ..., "timezone": "Europe/Belgrade"}`.
+   - When any service hits a plan limit, say so in the summary and name free alternatives the owner could connect.
 6. Windsor returns the video id and link right away. If Metricool was used, check `getScheduledPosts` about 8 minutes later.
 7. `python3 run.py --record out/<date>-<slot>`, then commit `history.json` and push to `claude/pipeline`.
 8. Send the user one short message: what was posted (titles), and any problem (for example Metricool's monthly post limit).
