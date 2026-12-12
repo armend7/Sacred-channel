@@ -177,6 +177,25 @@
   }
  },
  {
+  "key": "L_focus",
+  "not_before": "2026-12-13T15:05",
+  "posted": false,
+  "youtube_id": null,
+  "synthetic": false,
+  "params": {
+   "title": "Quran for Focus & Work 📖 52 Min Calm Recitation | Ya-Sin, Ar-Rahman, Al-Waqi'ah, Al-Mulk",
+   "description": "Put this on while you work or study. Calm, clear Quran recitation with soft room ambience: no music, no ads in the middle, just the words of Allah keeping your heart steady while your hands are busy.\n\n\"Verily, in the remembrance of Allah do hearts find rest.\" (Quran 13:28)\n\n💬 What are you working on or studying right now? Tell us below, and someone will make dua for you.\n\nChapters:\n0:00 Surah Ya-Sin\n19:52 Surah Ar-Rahman\n31:18 Surah Al-Waqi'ah\n42:45 Surah Al-Mulk\n51:08 Surah Ash-Sharh\n52:02 Surah Al-'Asr\n\nRecitation: Qari Aaqib Azeez, released under CC0 1.0 (public domain) on archive.org.\nBackground photo: Unsplash (free licence), animated by Sacred Channel.\nAmbience (soft room / desk ambience): original, made by Sacred Channel. No music or instruments.\n\nIf this helped you, share it with someone who needs it. Every person who listens because of you is a reward for you too.\n\n#quran #quranrecitation #sacredchannel",
+   "video": "https://storage.googleapis.com/sacred-channel-media-9eb84a9c/long/focus.mp4",
+   "thumbnail": "https://storage.googleapis.com/sacred-channel-media-9eb84a9c/long/focus_thumb.jpg",
+   "tags": "quran for study,quran for focus,quran while working,quran recitation,surah yasin,surah rahman,surah waqiah,surah mulk,calm quran,quran 1 hour,islamic study,sacred channel",
+   "privacy_status": "public",
+   "category_id": "27",
+   "made_for_kids": false,
+   "default_language": "en",
+   "default_audio_language": "ar"
+  }
+ },
+ {
   "key": "S1_sleep",
   "not_before": "2026-12-13T21:05",
   "posted": false,
@@ -255,6 +274,25 @@
    "privacy_status": "public",
    "category_id": "27",
    "made_for_kids": false,
+   "default_language": "en",
+   "default_audio_language": "ar"
+  }
+ },
+ {
+  "key": "L_kids",
+  "not_before": "2026-12-14T21:05",
+  "posted": false,
+  "youtube_id": null,
+  "synthetic": false,
+  "params": {
+   "title": "Quran for Kids 🌙 Learn Short Surahs with Repetition | Juz Amma for Children",
+   "description": "A gentle way for children to learn the Quran. Each short surah is repeated, so little ones can listen, then follow along, then recite it themselves. It opens with a real recording of children reciting at a Quran school in Fes, Morocco.\n\nOrder: Al-Fatiha, the three Quls, then Al-Masad to Al-Asr, then Ash-Sharh, Al-Layl, Ash-Shams, Al-Balad, Al-Fajr, Al-Ghashiyah, Al-A'la, At-Tariq and Al-Mulk.\n\n🌙 Play it at bedtime or in the car, and share it with a parent who is teaching their little one the Quran.\n\nChapters:\n0:00 Children reciting at a Quran school in Fes, Morocco\n0:51 Surah Al-Fatiha (x3)\n3:54 Surah An-Nas (x3)\n6:12 Surah Al-Falaq (x3)\n8:15 Surah Al-Ikhlas (x3)\n9:38 Surah Al-Masad (x2)\n11:10 Surah An-Nasr (x2)\n12:27 Surah Al-Kafirun (x2)\n14:22 Surah Al-Kawthar (x2)\n15:21 Surah Al-Ma'un (x2)\n17:20 Surah Quraysh (x2)\n18:44 Surah Al-Fil (x2)\n20:25 Surah Al-Humazah (x2)\n22:34 Surah Al-'Asr (x2)\n23:37 Surah Ash-Sharh\n24:31 Surah Al-Layl\n27:02 Surah Ash-Shams\n28:54 Surah Al-Balad\n31:26 Surah Al-Fajr\n35:29 Surah Al-Ghashiyah\n38:10 Surah Al-A'la\n40:19 Surah At-Tariq\n42:20 Surah Al-Mulk\n\nRecitation: Qari Aaqib Azeez, released under CC0 1.0 (public domain) on archive.org.\nOpening: children at a Quran school in Fes, Morocco, a public-domain field recording on archive.org (aporee).\nAnimation: original, made by Sacred Channel.\nAmbience (soft breeze): original, made by Sacred Channel. No music or instruments.\n\nIf this helped you, share it with someone who needs it. Every person who listens because of you is a reward for you too.\n\n#quran #quranforkids #sacredchannel",
+   "video": "https://storage.googleapis.com/sacred-channel-media-9eb84a9c/long/kids.mp4",
+   "thumbnail": "https://storage.googleapis.com/sacred-channel-media-9eb84a9c/long/kids_thumb.jpg",
+   "tags": "quran for kids,learn quran for kids,juz amma for children,short surahs,kids quran,children quran repetition,surah ikhlas kids,islamic kids,sacred channel",
+   "privacy_status": "public",
+   "category_id": "27",
+   "made_for_kids": true,
    "default_language": "en",
    "default_audio_language": "ar"
   }
